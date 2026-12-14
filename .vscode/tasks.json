@@ -1,0 +1,42 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Собрать компоновщик (задание 1)",
+            "type": "process",
+            "command": "C:/msys64/ucrt64/bin/g++.exe",
+            "args": ["-std=c++20", "-O2", "-Wall", "-Wextra", "-pthread", "-static",
+                     "main.cpp", "application.cpp", "analysis.cpp", "canvas.cpp", "compositor.cpp",
+                     "locking.cpp", "options.cpp", "ppm.cpp", "rect_io.cpp", "renderer.cpp",
+                     "-o", "../build/compositor.exe"],
+            "options": { "cwd": "${workspaceFolder}/task1" },
+            "problemMatcher": ["$gcc"],
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "Собрать и запустить тесты (задание 1)",
+            "type": "process",
+            "command": "C:/msys64/ucrt64/bin/g++.exe",
+            "args": ["-std=c++20", "-O2", "-Wall", "-Wextra", "-pthread", "-I", "../common",
+                     "tests/tests.cpp", "application.cpp", "analysis.cpp", "canvas.cpp", "compositor.cpp",
+                     "locking.cpp", "options.cpp", "ppm.cpp", "rect_io.cpp", "renderer.cpp",
+                     "-o", "../build/compositor_tests.exe"],
+            "options": { "cwd": "${workspaceFolder}/task1" },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Собрать диспетчер (задание 2)",
+            "type": "process",
+            "command": "C:/msys64/ucrt64/bin/g++.exe",
+            "args": ["-std=c++20", "-O2", "-Wall", "-Wextra", "-pthread",
+                     "-D_WIN32_WINNT=0x0A00", "-DNOMINMAX",
+                     "-isystem", "../build/deps/ucrt64/include",
+                     "main.cpp", "application.cpp", "async_runner.cpp", "sync_runner.cpp", "child_mode.cpp",
+                     "command.cpp", "options.cpp", "process_support.cpp", "report.cpp", "text_encoding.cpp",
+                     "-o", "../build/dispatcher.exe",
+                     "-lboost_process", "-lws2_32", "-lmswsock", "-lshell32"],
+            "options": { "cwd": "${workspaceFolder}/task2" },
+            "problemMatcher": ["$gcc"]
+        }
+    ]
+}

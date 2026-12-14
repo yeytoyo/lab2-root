@@ -1,0 +1,11 @@
+/build/
+**/build/
+*.exe
+*.dll
+*.obj
+*.o
+*.pdb
+*.ppm
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake

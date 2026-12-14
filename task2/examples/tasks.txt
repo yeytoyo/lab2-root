@@ -1,0 +1,7 @@
+# Пример набора заданий. {self} — путь к самой программе (вспомогательный режим --child).
+{self} --child --sleep-ms 600 --out "медленный процесс"
+{self} --child --sleep-ms 100 --out "быстрый процесс" --err "предупреждение"
+{self} --child --sleep-ms 300 --exit-code 3 --err "ошибка"
+{self} --child --out-bytes 1500000 --err-bytes 1500000
+{self} --child --sleep-ms 200
+/no/such/program --flag
